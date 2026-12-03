@@ -272,7 +272,7 @@ GEO = dict(xi=5e-6, L=0.2e-6, W=2e-6, Vbg=30.0, Rn=50.0)
 
 @pytest.fixture(scope="module")
 def example_fit():
-    # README Example 3
+    # docs Example 3
     T = np.linspace(0.05, 0.65, 10)
     rng = np.random.default_rng(1)
     sigma = 0.02e-6

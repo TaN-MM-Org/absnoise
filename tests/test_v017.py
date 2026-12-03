@@ -921,7 +921,7 @@ def test_save_functions_refuse_what_load_refuses():
 
 def test_version_is_0_17_0():
     import absnoise
-    assert absnoise.__version__ == "0.17.0"
+    assert absnoise.__version__ == "0.17.1"
     path = os.path.join(ROOT, "CITATION.cff")
     if not os.path.isfile(path):
         pytest.skip("CITATION.cff is not part of this tree")
