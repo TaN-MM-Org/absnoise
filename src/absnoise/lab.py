@@ -136,7 +136,7 @@ def design_ic_temperatures(candidates_K, n_pick, sigma_Ic_A, Ic0, Tc,
     so the result is the best subset (the D-optimal one) for this
     model and these errors. It is refused when there are more than
     2 000 000 subsets (n choose n_pick); the 15 candidates and 5 picks
-    of README Example 4 make 3003. The indices are then in increasing
+    of docs Example 4 make 3003. The indices are then in increasing
     order.
 
     Returns dict(indices, condition_number, sigma, log_det) with the
