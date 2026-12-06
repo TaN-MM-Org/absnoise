@@ -63,6 +63,19 @@
   of `allan_variance` for data sampled every `dt`; with
   `sampling="average"` since 0.17.0, for a readout that averages over
   each sample interval).
+- `modified_allan_variance(x, dt, m_list=None)` and
+  `hadamard_variance(x, dt, m_list=None)` (new in 0.18.0): the modified
+  Allan variance (it tells white from flicker phase noise) and the
+  overlapping Hadamard variance (blind to a linear drift), with the
+  formulas of NIST SP 1065; both equal `allantools` to rounding in the
+  tests.
+- `stability_edf(kind, n, m_list, autocov)` (new in 0.18.0): the exact
+  mean and standard deviation of an Allan, modified Allan or Hadamard
+  estimate from `n` samples of stationary Gaussian noise with the
+  autocovariance you give (a white floor, the exponentially correlated
+  occupation noise, or any other), and its equivalent degrees of
+  freedom; `stability_interval(value, edf, level)` gives the
+  chi-squared confidence interval (example 21).
 
 **Device budget and single photons**
 

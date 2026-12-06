@@ -1,6 +1,6 @@
 # How the results are checked
 
-351 automated tests run on every push and pull request, on Python 3.9,
+357 automated tests run on every push and pull request, on Python 3.9,
 3.10, 3.11, 3.12, 3.13 and 3.14, and once more on Python 3.9 with the
 oldest NumPy (1.24.0) and SciPy (1.10.0) the package allows. The
 numerical checks compare the package with an exact formula, a second
@@ -198,6 +198,20 @@ relative tolerance is quoted below. The main checks:
   averaged samples in 50-digit arithmetic (1e-12; measured 3e-16) for
   windows of 1 to 60 samples and `dt/tau` from 1e-3 to 5; it is the
   continuous-time closed form.
+
+**More stability measures and their error bars (new in 0.18.0)**
+- `modified_allan_variance`, `hadamard_variance` and `allan_variance`
+  against the independent `allantools` package (`mdev`, `ohdev`,
+  `oadev` for frequency data) at m = 1, 3, 10 and 100 (1e-12).
+- At m = 1 the modified variance is the Allan variance; a linear drift
+  gives Hadamard variance 0 and Allan variance (c m)^2 / 2.
+- `stability_edf` gives E[AVAR] = E[HVAR] = s2/m for white noise
+  (1e-12); for exponentially correlated noise (tau = 5 samples, 512
+  samples) its mean agrees with 2000 seeded series within 4 standard
+  errors and its standard deviation within 6 %, for all three
+  measures, and 90 % intervals cover the true value 87 % to 94 % of
+  the time; for estimates that are exactly chi-squared,
+  `stability_interval` covers at its level (within 1 %).
 
 **Device budget**
 

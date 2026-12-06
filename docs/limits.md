@@ -37,6 +37,11 @@
   window outside `1 <= m <= len(x)//2`; the
   closed forms get a negative variance or PSD, or non-positive times
   (`avar_exponential` also refuses non-finite inputs).
+  `modified_allan_variance` and `hadamard_variance` (since 0.18.0)
+  refuse the same, with windows up to `len(x)//3`; `stability_edf`
+  refuses an unknown kind, an autocovariance with fewer than `n` lags,
+  non-finite values or a non-positive variance, and windows too long
+  for `n`; `stability_interval` a level outside (0, 1).
 - `TelegraphHMM` gets flip probabilities outside (0, 1), a non-positive
   noise or not exactly two levels.
 - `steady_temperature` gets a negative power; `nep_spectrum` gets a
@@ -145,6 +150,20 @@
   `freq_noise_spectrum` a negative or non-finite frequency.
 
 ## Limits
+
+- The error bars of `stability_edf` and `stability_interval` (since
+  0.18.0) rest on the noise model you give: a stationary Gaussian
+  process with that autocovariance. Drift, steps, flicker and random-walk
+  noise are not stationary and are not covered; a telegraph signal is
+  not Gaussian, so its spread is approximate (the tests use Gaussian
+  noise with the telegraph's exponential correlation). The mean and the
+  spread are exact under the model; the interval matches them to a
+  chi-squared distribution (Satterthwaite), which in the tests covered
+  87 % to 94 % at a 90 % level, a little wide at a few degrees of
+  freedom. The cost grows with the number of samples times the window
+  length.
+- Total, time and Theo variances and the automatic identification of
+  noise types are not included.
 
 - The correlation time `tauA` is an input, not a prediction.
 - The device budget (`SensorBudget`) uses the short-junction model and

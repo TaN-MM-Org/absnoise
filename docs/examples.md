@@ -1053,3 +1053,51 @@ from it, here `G_ep`); `delta` does not change. The click Monte Carlo
 now reports the statistical errors of its results: the binomial error
 of the two fractions and the first-order error of the SNR. The tests
 compare all of them with the scatter over independent seeds.
+
+## 21. Three stability measures, with error bars
+
+```python
+import numpy as np
+from scipy import signal
+from absnoise import (allan_variance, hadamard_variance, modified_allan_variance,
+                      stability_edf, stability_interval)
+
+# A simulated occupation trace: exponentially correlated noise (tau = 5
+# samples, variance 1) on a slow linear drift, 4096 samples.
+rng = np.random.default_rng(7)
+phi = np.exp(-1 / 5.0)
+e = rng.normal(size=4096) * np.sqrt(1 - phi ** 2)
+e[0] = rng.normal()
+y = signal.lfilter([1.0], [1.0, -phi], e) + 2e-4 * np.arange(4096)
+
+m = [1, 8, 64, 512]
+for name, fn, kind in (("Allan   ", allan_variance, "allan"),
+                       ("modified", modified_allan_variance, "modified"),
+                       ("Hadamard", hadamard_variance, "hadamard")):
+    tau, v = fn(y, 1.0, m)
+    edf = stability_edf(kind, y.size, m, lambda l: np.exp(-l / 5.0))["edf"]
+    lo, hi = stability_interval(v, edf, 0.9)
+    print(name + ": " + "; ".join(
+        f"m={k}: {vk:.3g} [{a:.3g}, {b:.3g}] edf {d:.0f}"
+        for k, vk, a, b, d in zip(m, v, lo, hi, edf)))
+```
+
+```
+Allan   : m=1: 0.177 [0.17, 0.184] edf 3901; m=8: 0.402 [0.364, 0.446] edf 522; m=64: 0.138 [0.108, 0.183] edf 79; m=512: 0.0218 [0.0118, 0.057] edf 10
+modified: m=1: 0.177 [0.17, 0.184] edf 3901; m=8: 0.281 [0.253, 0.316] edf 437; m=64: 0.0809 [0.0613, 0.113] edf 59; m=512: 0.012 [0.00555, 0.0476] edf 5
+Hadamard: m=1: 0.128 [0.123, 0.134] edf 2702; m=8: 0.323 [0.291, 0.361] edf 468; m=64: 0.128 [0.098, 0.174] edf 66; m=512: 0.00773 [0.00387, 0.0245] edf 7
+```
+
+New in 0.18.0. The modified Allan variance and the Hadamard variance
+join `allan_variance`. The Hadamard variance does not see the slow
+drift: at m = 512 the Allan variance (0.0218) carries the drift's
+`(c m)^2 / 2 = 0.0052` on top of the noise, the Hadamard variance does
+not. Each estimate gets a confidence interval from `stability_edf`,
+which computes the exact mean and spread of the estimator for the
+noise model you give (here the exponential correlation of the trace,
+without the drift) and turns them into equivalent degrees of freedom:
+thousands at one sample, a handful at m = 512, where the interval
+spans a factor of five. The intervals rest on that noise model; with a
+drift that the model leaves out, read the Allan interval at long
+averaging times as the noise part only.
+
