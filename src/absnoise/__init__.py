@@ -29,6 +29,8 @@ from .master import (channel_generator, noneq_penalty, sigma_spectrum,
 from .telegraph import (flip_probabilities, psd_single_sided,
                         telegraph_traces)
 from .allan import allan_variance, avar_exponential, avar_white
+from .stability import (hadamard_variance, modified_allan_variance,
+                        stability_edf, stability_interval)
 from .budgets import SensorBudget, matched_filter_sigma
 from .click import (click_monte_carlo, click_template, matched_Tc,
                     matched_recipe)
@@ -44,7 +46,7 @@ from .data import (load_ic_csv, load_trace_csv, save_ic_csv,
                    save_trace_csv, validate_ic_data)
 from .thermalfit import EPCouplingFit, ep_temperature, fit_ep_coupling
 
-__version__ = "0.17.1"
+__version__ = "0.18.0"
 __all__ = [
     "Recipe", "RECIPES", "carrier_density", "fermi_energy", "dos_ef",
     "heat_capacity", "ep_power", "gth", "n_modes", "steady_temperature",
@@ -55,6 +57,8 @@ __all__ = [
     "noneq_penalty", "telegraph_traces", "psd_single_sided",
     "flip_probabilities",
     "allan_variance", "avar_exponential", "avar_white",
+    "modified_allan_variance", "hadamard_variance", "stability_edf",
+    "stability_interval",
     "SensorBudget", "matched_filter_sigma",
     "TelegraphHMM", "fit_hmm", "dwell_times", "markov_dwell_test",
     "IcFit", "fit_ic_curve", "ic_model",
