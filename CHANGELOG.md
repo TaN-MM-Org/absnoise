@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.18.0 (2026-12-06)
+
+### Added
+
+- `modified_allan_variance` and `hadamard_variance` (overlapping), with
+  the formulas of NIST SP 1065; the tests hold them and
+  `allan_variance` to the `allantools` package.
+- `stability_edf`: the exact mean, spread and equivalent degrees of
+  freedom of an Allan, modified Allan or Hadamard estimate for any
+  stationary Gaussian noise given by its autocovariance, and
+  `stability_interval`, its chi-squared confidence interval. No table
+  of noise types is needed.
+- Example 21.
+
+### Changed
+
+- The test extras include `allantools`, so the comparison with it runs
+  in continuous integration.
+
 ## 0.17.1 (2026-12-03)
 
 Documentation only: no code, results or printed output changed.

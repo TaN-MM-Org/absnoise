@@ -25,7 +25,9 @@ The package follows the whole chain, from the levels to a detector:
   resolution for a single photon?
 
 It also works backward from measured data: a critical-current curve, a
-readout time trace, or a noise spectrum. And it helps plan those
+readout time trace, or a noise spectrum. For a trace it gives the
+Allan, modified Allan and Hadamard variances, each with an exact
+confidence interval for the noise you expect (since 0.18.0). And it helps plan those
 measurements before the fridge time is spent.
 
 The main results are checked by automated tests against exact formulas
