@@ -919,13 +919,13 @@ def test_save_functions_refuse_what_load_refuses():
     assert np.array_equal(T, [0.05, 0.1]) and np.array_equal(s, [1e-8, 1e-8])
 
 
-def test_version_is_0_17_1():
+def test_version_is_current():
     import absnoise
-    assert absnoise.__version__ == "0.17.1"
+    assert absnoise.__version__ == "0.18.0"
     path = os.path.join(ROOT, "CITATION.cff")
     if not os.path.isfile(path):
         pytest.skip("CITATION.cff is not part of this tree")
     with open(path) as fh:
         text = fh.read()
-    assert "version: 0.17.1" in text
-    assert "date-released: 2026-12-03" in text
+    assert "version: 0.18.0" in text
+    assert "date-released: 2026-12-06" in text
